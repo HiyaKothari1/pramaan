@@ -2,57 +2,64 @@
 
 import { useEffect, useState } from "react";
 
+type Stage = "idle" | "scanning" | "done";
+
 export default function Hero() {
-  const [checked, setChecked] = useState(false);
-  const [seconds, setSeconds] = useState(15 * 60);
+  const [stage, setStage] = useState<Stage>("idle");
 
   useEffect(() => {
-    if (!checked) return;
-    const id = setInterval(() => setSeconds((s) => Math.max(s - 1, 0)), 1000);
-    return () => clearInterval(id);
-  }, [checked]);
-
-  const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    if (stage !== "scanning") return;
+    const id = setTimeout(() => setStage("done"), 1600);
+    return () => clearTimeout(id);
+  }, [stage]);
 
   return (
-    <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2 md:items-center">
-      <div>
-        <h1 className="text-5xl font-bold leading-tight md:text-6xl">
-          Check before you trust. Pause before you pay.
-        </h1>
-        <p className="mt-6 max-w-md text-lg">
-          A proposed checker for deepfake videos, fake advisers and fake trading apps,
-          built for Indian investors.
-        </p>
-      </div>
-
-      <div className="rounded-2xl border border-slate-300 bg-white p-6">
-        <p className="text-sm text-slate-600">Forwarded message (illustrative)</p>
-        <p className="mt-2 text-xl font-semibold">
-          Market expert video: guaranteed 3x returns every month!
-        </p>
-
-        <button
-          onClick={() => { setChecked(!checked); setSeconds(15 * 60); }}
-          className="mt-6 min-h-11 rounded-lg bg-[#102A43] px-6 py-2 font-semibold text-white"
-        >
-          {checked ? "Reset demo" : "Check this message"}
-        </button>
-
-        <div aria-live="polite">
-          {checked && (
-            <div className="mt-6 rounded-xl border-2 border-[#C62828] p-4">
-              <p className="text-xl font-semibold text-[#C62828]">High risk (Red)</p>
-              <ul className="mt-2 list-disc pl-5">
-                <li>Voice appears AI-made</li>
-                <li>Promises guaranteed returns</li>
-                <li>Payee is not a verified @valid ID</li>
-              </ul>
-              <p className="mt-3 font-semibold">Payment pause: {time}</p>
-            </div>
-          )}
+    <section className="grid-bg text-white">
+      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:items-center">
+        <div>
+          <h1 className="text-5xl font-bold leading-tight md:text-7xl">
+            Check before you trust. Pause before you pay.
+          </h1>
+          <p className="mt-6 max-w-md text-lg text-slate-300">
+            A proposed checker for deepfake videos, fake advisers and fake trading apps,
+            built for Indian investors.
+          </p>
         </div>
-        <p className="mt-4 text-sm text-slate-600">Demo only. No real AI check happens here.</p>
+
+        <div className="mx-auto w-full max-w-xs rounded-[2.5rem] border-8 border-black bg-[#ECE5DD] p-4 text-[#102A43] shadow-2xl">
+          <p className="border-b border-slate-300 pb-2 font-semibold">VIP Wealth Club (illustrative)</p>
+
+          <div className="relative mt-4 overflow-hidden rounded-xl bg-white p-3">
+            <div className="flex h-32 items-center justify-center rounded-lg bg-slate-800 text-4xl text-white" aria-hidden="true">
+              &#9654;
+            </div>
+            <p className="mt-2 font-semibold">Market expert video: guaranteed 3x returns every month!</p>
+            {stage === "scanning" && <span className="scan absolute left-0 h-1 w-full bg-[#1B7F4B]" />}
+          </div>
+
+          <div aria-live="polite" className="min-h-40">
+            {stage === "scanning" && <p className="mt-4 text-center">Checking face, voice and words...</p>}
+            {stage === "done" && (
+              <div className="mt-3 rounded-xl bg-[#C62828] p-3 text-white">
+                <p className="text-xl font-semibold">High risk: 88/100</p>
+                <ul className="mt-1 list-disc pl-5 text-sm">
+                  <li>Voice appears AI-made</li>
+                  <li>Promises guaranteed returns</li>
+                  <li>Payee is not an @valid ID</li>
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <button
+            disabled={stage === "scanning"}
+            onClick={() => setStage(stage === "done" ? "idle" : "scanning")}
+            className="min-h-11 w-full rounded-full bg-[#102A43] font-semibold text-white"
+          >
+            {stage === "done" ? "Reset demo" : "Check this message"}
+          </button>
+          <p className="mt-2 text-center text-xs">Demo only. No real AI check.</p>
+        </div>
       </div>
     </section>
   );
