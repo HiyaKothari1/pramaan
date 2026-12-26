@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Story from "@/components/Story";
 import Steps from "@/components/Steps";
 import Verdict from "@/components/Verdict";
+import Trust from "@/components/Trust";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <Steps />
         <Verdict />
       </main>
+      <Trust />
     </>
   );
 }
