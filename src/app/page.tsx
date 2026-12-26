@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Story from "@/components/Story";
 
 export default function Home() {
   return (
@@ -6,6 +7,7 @@ export default function Home() {
       <header className="mx-auto max-w-6xl px-6 py-5 text-2xl font-bold">PRAMAAN-AI</header>
       <main>
         <Hero />
+        <Story />
       </main>
     </>
   );
