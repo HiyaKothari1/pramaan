@@ -29,7 +29,7 @@ export default function Hero() {
       <div className="rounded-2xl border border-slate-300 bg-white p-6">
         <p className="text-sm text-slate-600">Forwarded message (illustrative)</p>
         <p className="mt-2 text-xl font-semibold">
-          Market expert ka video: har mahine 3x return guaranteed!
+          Market expert video: guaranteed 3x returns every month!
         </p>
 
         <button
